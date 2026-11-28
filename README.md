@@ -12,7 +12,6 @@ A sorting algorithm using two stacks and a predefined set of operations. The goa
 
 ```bash
 make        # Compile push_swap
-make bonus  # Compile checker (bonus)
 make clean  # Remove object files
 make fclean # Remove all generated files
 make re     # Clean and recompile
@@ -22,7 +21,6 @@ make re     # Clean and recompile
 
 ```bash
 ./push_swap [--simple|--medium|--complex|--adaptive] [--bench] <integers>
-./checker <integers>
 ```
 
 ### Examples
@@ -33,9 +31,6 @@ make re     # Clean and recompile
 
 # Adaptive strategy with benchmark
 ./push_swap --bench 3 2 1 4 5
-
-# Checker - reads operations from stdin
-echo -e "sa\npb\npa" | ./checker 1 2 3
 ```
 
 ## Resources

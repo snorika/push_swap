@@ -1,5 +1,4 @@
 NAME		=	push_swap
-BONUS_NAME	=	checker
 
 CC			=	cc
 CFLAGS		=	-Wall -Wextra -Werror
@@ -28,20 +27,7 @@ SRCS		=	main.c \
 SRCS_FULL	=	$(addprefix $(SRCS_DIR)/, $(SRCS))
 OBJS		=	$(SRCS_FULL:.c=.o)
 
-BONUS_SRCS	=	checker.c \
-				parse_args.c \
-				stack.c \
-				error.c \
-				op_swap.c \
-				op_push.c \
-				op_rotate.c \
-				op_rev_rotate.c \
-				stack_utils.c
-
-BONUS_SRCS_FULL	=	$(addprefix $(SRCS_DIR)/, $(BONUS_SRCS))
-BONUS_OBJS	=	$(BONUS_SRCS_FULL:.c=.o)
-
-.PHONY: all clean fclean re bonus
+.PHONY: all clean fclean re
 
 all: $(LIBFT) $(NAME)
 
@@ -54,17 +40,12 @@ $(NAME): $(OBJS)
 $(SRCS_DIR)/%.o: $(SRCS_DIR)/%.c
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
-bonus: $(LIBFT) $(BONUS_NAME)
-
-$(BONUS_NAME): $(BONUS_OBJS)
-	$(CC) $(CFLAGS) $(BONUS_OBJS) -o $(BONUS_NAME) -L$(LIBFT_DIR) -lft
-
 clean:
-	rm -f $(OBJS) $(BONUS_OBJS)
+	rm -f $(OBJS)
 	$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
-	rm -f $(NAME) $(BONUS_NAME)
+	rm -f $(NAME)
 	$(MAKE) -C $(LIBFT_DIR) fclean
 
 re: fclean all
