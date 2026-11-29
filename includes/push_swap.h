@@ -6,7 +6,7 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:17:04 by snorika           #+#    #+#             */
-/*   Updated: 2026/11/29 14:51:27 by snorika          ###   ########.fr       */
+/*   Updated: 2026/11/29 19:58:11 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define PUSH_SWAP_H
 
 # include <stddef.h>
-# include "libft/libft.h"
+# include "libft.h"
 # define SA 0
 # define SB 1
 # define SS 2
@@ -46,6 +46,20 @@ typedef struct s_ps
 
 }	t_ps;
 
-int	disorder(t_stack num);
+int		disorder(t_stack num);
+int		st_push(t_stack *from, t_stack *to);
+void	op_pa(t_ps *ps);
+void	op_pb(t_ps *ps);
+int		st_rrotate(t_stack *s);
+void	op_rra(t_ps *ps);
+void	op_rrb(t_ps *ps);
+void	op_rrr(t_ps *ps);
+int		st_rotate(t_stack *s);
+void	op_ra(t_ps *ps);
+void	op_rb(t_ps *ps);
+int		st_swap(t_stack *s);
+void	op_sa(t_ps *ps);
+void	op_sb(t_ps *ps);
+void	op_ss(t_ps *ps);
 
 #endif

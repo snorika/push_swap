@@ -2,7 +2,7 @@ NAME		=	push_swap
 
 CC			=	cc
 CFLAGS		=	-Wall -Wextra -Werror
-INCLUDES	=	-Iincludes -Ilibft
+INCLUDES	=	-I./includes/ -I./libft/
 
 LIBFT_DIR	=	libft
 LIBFT		=	$(LIBFT_DIR)/libft.a
