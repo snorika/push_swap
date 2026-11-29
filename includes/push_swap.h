@@ -6,7 +6,7 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:17:04 by snorika           #+#    #+#             */
-/*   Updated: 2026/11/29 10:03:33 by snorika          ###   ########.fr       */
+/*   Updated: 2026/11/29 10:17:41 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@
 # define RRB 9
 # define RRR 10
 # define OP_COUNT 11
+# define OP_DONE 1
+# define OP_SKIP 0
 
 typedef struct s_stack
 {
@@ -42,5 +44,7 @@ typedef struct s_ps
 	int		bench;
 
 }	t_ps;
+
+int	disorder(t_stack num);
 
 #endif
