@@ -6,7 +6,7 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:13 by snorika           #+#    #+#             */
-/*   Updated: 2026/11/29 14:03:00 by snorika          ###   ########.fr       */
+/*   Updated: 2026/11/29 16:23:08 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,4 +28,8 @@ int	st_rrotate(t_stack *s)
 	}
 	s->val[0] = tmp;
 	return (OP_DONE);
+}
+void op_rra(t_ps *ps)
+{
+    
 }
