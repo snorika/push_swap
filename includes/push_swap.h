@@ -6,7 +6,7 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:17:04 by snorika           #+#    #+#             */
-/*   Updated: 2026/11/29 09:54:10 by snorika          ###   ########.fr       */
+/*   Updated: 2026/11/29 10:03:33 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,18 @@
 # define PUSH_SWAP_H
 
 # include <stddef.h>
+# define SA 0
+# define SB 1
+# define SS 2
+# define PA 3
+# define PB 4
+# define RA 5
+# define RB 6
+# define RR 7
+# define RRA 8
+# define RRB 9
+# define RRR 10
+# define OP_COUNT 11
 
 typedef struct s_stack
 {
@@ -21,5 +33,14 @@ typedef struct s_stack
 	int	size;
 
 }	t_stack;
+
+typedef struct s_ps
+{
+	t_stack	a;
+	t_stack	b;
+	int		count[OP_COUNT];
+	int		bench;
+
+}	t_ps;
 
 #endif
