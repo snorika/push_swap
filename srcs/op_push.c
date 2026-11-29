@@ -6,7 +6,34 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:11 by snorika           #+#    #+#             */
-/*   Updated: 2026/11/29 08:21:12 by snorika          ###   ########.fr       */
+/*   Updated: 2026/11/29 11:09:15 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "push_swap.h"
+
+int	st_push(t_stack *from, t_stack *to)
+{
+	int	tmp;
+	int	i;
+
+	if (from->size == NULL)
+		return (OP_SKIP);
+	tmp = from->val[0];
+	i = 0;
+	while (i < from->size - 1)
+	{
+		from->val[i] = from->val[i];
+		i++;
+	}
+	from->size--;
+	i = to->size;
+	while (i > 0)
+	{
+		to->val[i] = to->val[i - 1];
+		i--;
+	}
+	to->val[0] = tmp;
+	to->size++;
+	return (OP_DONE);
+}
