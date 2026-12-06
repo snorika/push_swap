@@ -6,7 +6,27 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:05 by snorika           #+#    #+#             */
-/*   Updated: 2026/11/29 10:11:03 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/06 18:30:41 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "push_swap.h"
+
+int	main(int argc, char **argv)
+{
+	t_ps	ps;
+
+	if (argc < 2)
+		return (EXIT_OK);
+	if (!parse_args(argc, argv, &ps))
+	{
+		free(ps.a.val);
+		free(ps.b.val);
+		write(2, "Error\n", 6);
+		return (EXIT_ERR);
+	}
+	sort_simple(&ps);
+	free(ps.a.val);
+	free(ps.b.val);
+	return (EXIT_OK);
+}

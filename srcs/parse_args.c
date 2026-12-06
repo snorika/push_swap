@@ -6,7 +6,104 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:20 by snorika           #+#    #+#             */
-/*   Updated: 2026/11/29 08:21:21 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/06 17:58:39 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "push_swap.h"
+
+int	is_number(char *s)
+{
+	size_t	idx;
+
+	idx = 0;
+	if (s[idx] == '+' || s[idx] == '-')
+		idx++;
+	if (s[idx] == '\0')
+		return (FALSE);
+	while (s[idx] != '\0')
+	{
+		if (!ft_isdigit(s[idx]))
+			return (FALSE);
+		idx++;
+	}
+	return (TRUE);
+}
+
+int	over_limit(long result, int sign)
+{
+	if (sign == 1 && result > 2147483647)
+		return (TRUE);
+	if (sign == -1 && result > 2147483648)
+		return (TRUE);
+	return (FALSE);
+}
+
+int	to_int(char *s, int *out)
+{
+	size_t	idx;
+	int		sign;
+	long	result;
+
+	idx = 0;
+	sign = 1;
+	result = 0;
+	if (!is_number(s))
+		return (FALSE);
+	if (*s == '+' || *s == '-')
+	{
+		if (*s == '-')
+			sign *= -1;
+		idx++;
+	}
+	while (s[idx] != '\0')
+	{
+		result = (10 * result) + (s[idx] - '0');
+		if (over_limit(result, sign))
+			return (FALSE);
+		idx++;
+	}
+	*out = (int)(result * sign);
+	return (TRUE);
+}
+
+int	has_dup(int *arr, int n, int value)
+{
+	int	idx;
+
+	idx = 0;
+	while (idx < n)
+	{
+		if (arr[idx] == value)
+			return (TRUE);
+		idx++;
+	}
+	return (FALSE);
+}
+
+int	parse_args(int argc, char **argv, t_ps *ps)
+{
+	int	n;
+	int	idx;
+	int	value;
+
+	n = argc - 1;
+	idx = 0;
+	ps->a.val = malloc(sizeof(int) * n);
+	ps->b.val = malloc(sizeof(int) * n);
+	ps->a.size = 0;
+	ps->b.size = 0;
+	if (!ps->a.val || !ps->b.val)
+		return (FALSE);
+	while (idx < n)
+	{
+		if (!to_int(argv[idx + 1], &value))
+			return (FALSE);
+		if (has_dup(ps->a.val, idx, value))
+			return (FALSE);
+		ps->a.val[idx] = value;
+		idx++;
+	}
+	ps->a.size = n;
+	return (TRUE);
+}

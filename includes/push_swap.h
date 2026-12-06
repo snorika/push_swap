@@ -6,7 +6,7 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:17:04 by snorika           #+#    #+#             */
-/*   Updated: 2026/11/29 19:58:11 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/06 18:38:11 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <stddef.h>
 # include "libft.h"
+# include <stdlib.h>
 # define SA 0
 # define SB 1
 # define SS 2
@@ -29,6 +30,10 @@
 # define OP_COUNT 11
 # define OP_DONE 1
 # define OP_SKIP 0
+# define TRUE 1
+# define FALSE 0
+# define EXIT_OK 0
+# define EXIT_ERR 1
 
 typedef struct s_stack
 {
@@ -61,5 +66,13 @@ int		st_swap(t_stack *s);
 void	op_sa(t_ps *ps);
 void	op_sb(t_ps *ps);
 void	op_ss(t_ps *ps);
+int		find_min_index(t_stack *s);
+void	rotate_to_top(t_ps *ps, int idx);
+void	sort_simple(t_ps *ps);
+int		is_number(char *s);
+int		over_limit(long result, int sign);
+int		to_int(char *s, int *out);
+int		has_dup(int *arr, int n, int value);
+int		parse_args(int argc, char **argv, t_ps *ps);
 
 #endif
