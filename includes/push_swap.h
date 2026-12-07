@@ -6,7 +6,7 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:17:04 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/06 18:38:11 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/07 23:09:33 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,10 +48,11 @@ typedef struct s_ps
 	t_stack	b;
 	int		count[OP_COUNT];
 	int		bench;
-
+	long	disorder_permyriad;
+	char	*strategy;
 }	t_ps;
 
-int		disorder(t_stack num);
+long	disorder(t_stack *num);
 int		st_push(t_stack *from, t_stack *to);
 void	op_pa(t_ps *ps);
 void	op_pb(t_ps *ps);
@@ -73,6 +74,6 @@ int		is_number(char *s);
 int		over_limit(long result, int sign);
 int		to_int(char *s, int *out);
 int		has_dup(int *arr, int n, int value);
-int		parse_args(int argc, char **argv, t_ps *ps);
+int		parse_args(int argc, char **argv, t_ps *ps, size_t start);
 
 #endif

@@ -6,13 +6,13 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:20:54 by snorika           #+#    #+#             */
-/*   Updated: 2026/11/29 09:53:37 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/07 22:37:13 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	disorder(t_stack num)
+long	disorder(t_stack *num)
 {
 	int		i;
 	int		j;
@@ -21,13 +21,15 @@ int	disorder(t_stack num)
 
 	i = 0;
 	miss = 0;
-	pairs = num.size * (num.size - 1) / 2;
-	while (num.size > i)
+	pairs = (long)num->size * (num->size - 1) / 2;
+	if (pairs == 0)
+		return (0);
+	while (i < num->size)
 	{
 		j = i + 1;
-		while (num.val[j])
+		while (j < num->size)
 		{
-			if (num.val[i] > num.val[j])
+			if (num->val[i] > num->val[j])
 				miss++;
 			j++;
 		}

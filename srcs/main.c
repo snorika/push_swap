@@ -6,7 +6,7 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:05 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/06 18:30:41 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/07 23:19:25 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,13 @@ int	main(int argc, char **argv)
 {
 	t_ps	ps;
 
+	ps.bench = 0;
+	ft_bzero(ps.count, sizeof(ps.count));
+	ps.disorder_permyriad = 0;
+	ps.strategy = 0;
 	if (argc < 2)
 		return (EXIT_OK);
-	if (!parse_args(argc, argv, &ps))
+	if (!parse_args(argc, argv, &ps,))
 	{
 		free(ps.a.val);
 		free(ps.b.val);

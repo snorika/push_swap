@@ -6,7 +6,22 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:23 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/06 21:27:41 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/07 23:08:50 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "push_swap.h"
+
+int	parse_flags(int argc, char **argv, t_ps *ps)
+{
+	size_t	idx;
+
+	idx = 1;
+	while (argv[idx][0] == '-' && argv[idx][1] == "-")
+	{
+		if (ft_strncmp(argv[idx], "--bench", 8) == 0)
+			ps->bench += 1;
+		idx++;
+	}
+	parse_args(argc, argv, ps, idx);
+}

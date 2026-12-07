@@ -6,7 +6,7 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:20 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/06 17:58:39 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/07 23:14:28 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,13 +81,13 @@ int	has_dup(int *arr, int n, int value)
 	return (FALSE);
 }
 
-int	parse_args(int argc, char **argv, t_ps *ps)
+int	parse_args(int argc, char **argv, t_ps *ps, size_t start)
 {
 	int	n;
 	int	idx;
 	int	value;
 
-	n = argc - 1;
+	n = argc - start;
 	idx = 0;
 	ps->a.val = malloc(sizeof(int) * n);
 	ps->b.val = malloc(sizeof(int) * n);
