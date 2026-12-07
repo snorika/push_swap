@@ -6,7 +6,7 @@
 /*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:17:04 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/11 20:55:11 by makimov          ###   ########.fr       */
+/*   Updated: 2026/12/11 21:03:09 by makimov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,16 @@
 # define EXIT_OK 0
 # define EXIT_ERR 1
 
+typedef struct s_ranked_node
+{
+	int						value;
+	int						rank;
+	struct s_ranked_node	*next;
+}	t_rnode;
+
 typedef struct s_stack
 {
-	int	*val;
+	t_rnode	*node;
 	int	size;
 
 }	t_stack;
@@ -52,8 +59,23 @@ typedef struct s_ps
 	char	*strategy;
 }	t_ps;
 
-long	disorder(t_stack *num);
-int		st_push(t_stack *from, t_stack *to);
+// typedef struct s_ranked_stack
+// {
+// 	t_rnode	*top;
+// 	int	size;
+
+// }	t_rstack;
+
+// typedef struct s_rps
+// {
+// 	t_rstack	a;
+// 	t_rstack	b;
+// 	int			count[OP_COUNT];
+// 	int			bench;
+
+// }	t_rps;
+
+int		disorder(t_stack num);
 void	op_pa(t_ps *ps);
 void	op_pb(t_ps *ps);
 int		st_rrotate(t_stack *s);

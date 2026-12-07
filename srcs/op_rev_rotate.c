@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   op_rev_rotate.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:13 by snorika           #+#    #+#             */
-/*   Updated: 2026/11/29 16:36:02 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/07 23:06:48 by makimov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,19 @@
 
 int	st_rrotate(t_stack *s)
 {
-	int	tmp;
+	t_rnode	tmp;
 	int	idx;
 
 	if (s->size < 2)
 		return (OP_SKIP);
 	idx = s->size - 1;
-	tmp = s->val[idx];
+	tmp = s->node[idx];
 	while (idx > 0)
 	{
-		s->val[idx] = s->val[idx - 1];
+		s->node[idx] = s->node[idx - 1];
 		idx--;
 	}
-	s->val[0] = tmp;
+	s->node[0] = tmp;
 	return (OP_DONE);
 }
 
