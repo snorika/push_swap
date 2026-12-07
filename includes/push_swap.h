@@ -6,7 +6,7 @@
 /*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:17:04 by snorika           #+#    #+#             */
-/*   Updated: 2026/11/29 18:32:58 by makimov          ###   ########.fr       */
+/*   Updated: 2026/12/07 20:05:22 by makimov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,16 @@
 # define OP_DONE 1
 # define OP_SKIP 0
 
+typedef struct s_ranked_node
+{
+	int						value;
+	int						rank;
+	struct s_ranked_node	*next;
+}	t_rnode;
+
 typedef struct s_stack
 {
-	int	*val;
+	t_rnode	*node;
 	int	size;
 
 }	t_stack;
@@ -45,6 +52,22 @@ typedef struct s_ps
 	int		bench;
 
 }	t_ps;
+
+// typedef struct s_ranked_stack
+// {
+// 	t_rnode	*top;
+// 	int	size;
+
+// }	t_rstack;
+
+// typedef struct s_rps
+// {
+// 	t_rstack	a;
+// 	t_rstack	b;
+// 	int			count[OP_COUNT];
+// 	int			bench;
+
+// }	t_rps;
 
 int		disorder(t_stack num);
 void	op_pa(t_ps *ps);

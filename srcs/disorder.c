@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:20:54 by snorika           #+#    #+#             */
-/*   Updated: 2026/11/29 09:53:37 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/07 22:15:22 by makimov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,9 @@ int	disorder(t_stack num)
 	while (num.size > i)
 	{
 		j = i + 1;
-		while (num.val[j])
+		while (num.node[j].value)
 		{
-			if (num.val[i] > num.val[j])
+			if (num.node[i].value > num.node[j].value)
 				miss++;
 			j++;
 		}
