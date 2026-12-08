@@ -22,6 +22,8 @@ SRCS		=	main.c \
 				disorder.c \
 				sort_small.c \
 				sort_simple.c \
+				sort_complex.c \
+				index.c \
 				bench.c
 
 SRCS_FULL	=	$(addprefix $(SRCS_DIR)/, $(SRCS))

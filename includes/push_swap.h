@@ -70,6 +70,8 @@ void	op_ss(t_ps *ps);
 int		find_min_index(t_stack *s);
 void	rotate_to_top(t_ps *ps, int idx);
 void	sort_simple(t_ps *ps);
+void	sort_complex(t_ps *ps);
+int		normalize_ranks(t_stack *a);
 int		is_number(char *s);
 int		over_limit(long result, int sign);
 int		to_int(char *s, int *out);
