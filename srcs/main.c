@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:05 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/07 23:19:25 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/11 21:10:15 by makimov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,15 +22,15 @@ int	main(int argc, char **argv)
 	ps.strategy = 0;
 	if (argc < 2)
 		return (EXIT_OK);
-	if (!parse_args(argc, argv, &ps,))
+	if (!parse_flags(argc, argv, &ps))
 	{
-		free(ps.a.val);
-		free(ps.b.val);
+		free(ps.a.node);
+		free(ps.b.node);
 		write(2, "Error\n", 6);
 		return (EXIT_ERR);
 	}
 	sort_simple(&ps);
-	free(ps.a.val);
-	free(ps.b.val);
+	free(ps.a.node);
+	free(ps.b.node);
 	return (EXIT_OK);
 }

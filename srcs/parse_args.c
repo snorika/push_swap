@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:20 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/07 23:14:28 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/11 21:43:11 by makimov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,19 +67,33 @@ int	to_int(char *s, int *out)
 	return (TRUE);
 }
 
-int	has_dup(int *arr, int n, int value)
+int	has_dup(t_rnode *node, int n, int value)
 {
 	int	idx;
 
 	idx = 0;
 	while (idx < n)
 	{
-		if (arr[idx] == value)
+		if (node[idx].value == value)
 			return (TRUE);
 		idx++;
 	}
 	return (FALSE);
 }
+
+// int	has_dup(int *arr, int n, int value)
+// {
+// 	int	idx;
+
+// 	idx = 0;
+// 	while (idx < n)
+// 	{
+// 		if (arr[idx] == value)
+// 			return (TRUE);
+// 		idx++;
+// 	}
+// 	return (FALSE);
+// }
 
 int	parse_args(int argc, char **argv, t_ps *ps, size_t start)
 {
@@ -89,19 +103,19 @@ int	parse_args(int argc, char **argv, t_ps *ps, size_t start)
 
 	n = argc - start;
 	idx = 0;
-	ps->a.val = malloc(sizeof(int) * n);
-	ps->b.val = malloc(sizeof(int) * n);
+	ps->a.node = malloc(sizeof(t_rnode) * n);
+	ps->b.node = malloc(sizeof(t_rnode) * n);
 	ps->a.size = 0;
 	ps->b.size = 0;
-	if (!ps->a.val || !ps->b.val)
+	if (!ps->a.node || !ps->b.node)
 		return (FALSE);
 	while (idx < n)
 	{
-		if (!to_int(argv[idx + 1], &value))
+		if (!to_int(argv[idx + start], &value))
 			return (FALSE);
-		if (has_dup(ps->a.val, idx, value))
+		if (has_dup(ps->a.node, idx, value))
 			return (FALSE);
-		ps->a.val[idx] = value;
+		ps->a.node[idx].value = value;
 		idx++;
 	}
 	ps->a.size = n;

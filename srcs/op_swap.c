@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   op_swap.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:18 by snorika           #+#    #+#             */
-/*   Updated: 2026/11/29 15:44:42 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/07 23:08:13 by makimov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,13 @@
 
 int	st_swap(t_stack *s)
 {
-	int	tmp;
+	t_rnode	tmp;
 
 	if (s->size < 2)
 		return (OP_SKIP);
-	tmp = s->val[0];
-	s->val[0] = s->val[1];
-	s->val[1] = tmp;
+	tmp = s->node[0];
+	s->node[0] = s->node[1];
+	s->node[1] = tmp;
 	return (OP_DONE);
 }
 

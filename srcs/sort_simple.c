@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_simple.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:36 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/06 18:33:19 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/11 21:29:16 by makimov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	find_min_index(t_stack *s)
 	min_idx = 0;
 	while (idx < s->size)
 	{
-		if (s->val[idx] < s->val[min_idx])
+		if (s->node[idx].value < s->node[min_idx].value)
 			min_idx = idx;
 		idx++;
 	}

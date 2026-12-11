@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   op_push.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:11 by snorika           #+#    #+#             */
-/*   Updated: 2026/11/29 15:56:45 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/07 23:06:03 by makimov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,26 +14,26 @@
 
 int	st_push(t_stack *from, t_stack *to)
 {
-	int	tmp;
+	t_rnode	tmp;
 	int	i;
 
 	if (from->size == 0)
 		return (OP_SKIP);
-	tmp = from->val[0];
+	tmp = from->node[0];
 	i = 0;
 	while (i < from->size - 1)
 	{
-		from->val[i] = from->val[i + 1];
+		from->node[i] = from->node[i + 1];
 		i++;
 	}
 	from->size--;
 	i = to->size;
 	while (i > 0)
 	{
-		to->val[i] = to->val[i - 1];
+		to->node[i] = to->node[i - 1];
 		i--;
 	}
-	to->val[0] = tmp;
+	to->node[0] = tmp;
 	to->size++;
 	return (OP_DONE);
 }

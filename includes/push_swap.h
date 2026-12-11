@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:17:04 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/07 23:09:33 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/11 21:03:09 by makimov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,16 @@
 # define EXIT_OK 0
 # define EXIT_ERR 1
 
+typedef struct s_ranked_node
+{
+	int						value;
+	int						rank;
+	struct s_ranked_node	*next;
+}	t_rnode;
+
 typedef struct s_stack
 {
-	int	*val;
+	t_rnode	*node;
 	int	size;
 
 }	t_stack;
@@ -52,8 +59,23 @@ typedef struct s_ps
 	char	*strategy;
 }	t_ps;
 
+// typedef struct s_ranked_stack
+// {
+// 	t_rnode	*top;
+// 	int	size;
+
+// }	t_rstack;
+
+// typedef struct s_rps
+// {
+// 	t_rstack	a;
+// 	t_rstack	b;
+// 	int			count[OP_COUNT];
+// 	int			bench;
+
+// }	t_rps;
+
 long	disorder(t_stack *num);
-int		st_push(t_stack *from, t_stack *to);
 void	op_pa(t_ps *ps);
 void	op_pb(t_ps *ps);
 int		st_rrotate(t_stack *s);
@@ -73,7 +95,8 @@ void	sort_simple(t_ps *ps);
 int		is_number(char *s);
 int		over_limit(long result, int sign);
 int		to_int(char *s, int *out);
-int		has_dup(int *arr, int n, int value);
+int		has_dup(t_rnode *node, int n, int value);
 int		parse_args(int argc, char **argv, t_ps *ps, size_t start);
+int		parse_flags(int argc, char **argv, t_ps *ps);
 
 #endif

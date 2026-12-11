@@ -14,14 +14,14 @@
 
 int	parse_flags(int argc, char **argv, t_ps *ps)
 {
-	size_t	idx;
+	int	idx;
 
 	idx = 1;
-	while (argv[idx][0] == '-' && argv[idx][1] == "-")
+	while (idx < argc && argv[idx][0] == '-' && argv[idx][1] == '-')
 	{
 		if (ft_strncmp(argv[idx], "--bench", 8) == 0)
 			ps->bench += 1;
 		idx++;
 	}
-	parse_args(argc, argv, ps, idx);
+	return (parse_args(argc, argv, ps, idx));
 }
