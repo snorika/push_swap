@@ -75,7 +75,7 @@ typedef struct s_ps
 
 // }	t_rps;
 
-int		disorder(t_stack num);
+long	disorder(t_stack *num);
 void	op_pa(t_ps *ps);
 void	op_pb(t_ps *ps);
 int		st_rrotate(t_stack *s);
@@ -97,5 +97,6 @@ int		over_limit(long result, int sign);
 int		to_int(char *s, int *out);
 int		has_dup(t_rnode *node, int n, int value);
 int		parse_args(int argc, char **argv, t_ps *ps, size_t start);
+int		parse_flags(int argc, char **argv, t_ps *ps);
 
 #endif

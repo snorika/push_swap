@@ -27,7 +27,7 @@ long	disorder(t_stack *num)
 	while (i < num->size)
 	{
 		j = i + 1;
-		while (num->node[j].value)
+		while (j < num->size)
 		{
 			if (num->node[i].value > num->node[j].value)
 				miss++;

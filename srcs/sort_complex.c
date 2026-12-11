@@ -105,49 +105,49 @@ void	radix_sort(t_ps *rps_obj, int size)
 // 	}
 // }
 
-int	main(void)
-{
-	t_stack		a_stack;
-	t_stack		b_stack;
-	t_ps		ps_obj;
-	int	values[] = {1, 5, 2, 4, 3};
-	int i;
+// int	main(void)
+// {
+// 	t_stack		a_stack;
+// 	t_stack		b_stack;
+// 	t_ps		ps_obj;
+// 	int	values[] = {1, 5, 2, 4, 3};
+// 	int i;
 
-	b_stack.node = malloc(sizeof(t_rnode) * 5);
-	if (!b_stack.node)
-		return (1);
-	b_stack.size = 0;
+// 	b_stack.node = malloc(sizeof(t_rnode) * 5);
+// 	if (!b_stack.node)
+// 		return (1);
+// 	b_stack.size = 0;
 
-	a_stack.node = malloc(sizeof(t_rnode) * 5);
-	if (!a_stack.node)
-		return (1);
-	i = 0;
-	while (i < 5)
-	{
-		a_stack.node[i].value = values[i];
-		a_stack.node[i].rank = 0;
-		if (i < 4)
-			a_stack.node[i].next = &a_stack.node[i + 1];
-		else
-			a_stack.node[i].next = NULL;
-		i++;
-	}
-	a_stack.size = 5;
+// 	a_stack.node = malloc(sizeof(t_rnode) * 5);
+// 	if (!a_stack.node)
+// 		return (1);
+// 	i = 0;
+// 	while (i < 5)
+// 	{
+// 		a_stack.node[i].value = values[i];
+// 		a_stack.node[i].rank = 0;
+// 		if (i < 4)
+// 			a_stack.node[i].next = &a_stack.node[i + 1];
+// 		else
+// 			a_stack.node[i].next = NULL;
+// 		i++;
+// 	}
+// 	a_stack.size = 5;
 
-	ps_obj.a = a_stack;
-	ps_obj.b = b_stack;
+// 	ps_obj.a = a_stack;
+// 	ps_obj.b = b_stack;
 
-	print_stack(ps_obj.a, 0);
-	print_stack(ps_obj.b, 0);
-	assign_ranks(ps_obj.a.node);
-	print_stack(ps_obj.a, 1);
-	radix_sort(&ps_obj, ps_obj.a.size);
-	ft_putendl_fd("=", 1);
-	print_stack(ps_obj.a, 1);
-	print_stack(ps_obj.a, 0);
-	print_stack(ps_obj.b, 0);
-	return (0);
-}
+// 	print_stack(ps_obj.a, 0);
+// 	print_stack(ps_obj.b, 0);
+// 	assign_ranks(ps_obj.a.node);
+// 	print_stack(ps_obj.a, 1);
+// 	radix_sort(&ps_obj, ps_obj.a.size);
+// 	ft_putendl_fd("=", 1);
+// 	print_stack(ps_obj.a, 1);
+// 	print_stack(ps_obj.a, 0);
+// 	print_stack(ps_obj.b, 0);
+// 	return (0);
+// }
 
 
 // int  i, bit;
