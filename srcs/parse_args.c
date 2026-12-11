@@ -67,18 +67,18 @@ int	to_int(char *s, int *out)
 	return (TRUE);
 }
 
-int     has_dup(t_rnode *node, int n, int value)
+int	has_dup(t_rnode *node, int n, int value)
 {
-        int     idx;
+	int	idx;
 
-        idx = 0;
-        while (idx < n)
-        {
-                if (node[idx].value == value)
-                        return (TRUE);
-                idx++;
-        }
-        return (FALSE);
+	idx = 0;
+	while (idx < n)
+	{
+		if (node[idx].value == value)
+			return (TRUE);
+		idx++;
+	}
+	return (FALSE);
 }
 
 // int	has_dup(int *arr, int n, int value)
@@ -107,13 +107,13 @@ int	parse_args(int argc, char **argv, t_ps *ps, size_t start)
 	ps->b.node = malloc(sizeof(t_rnode) * n);
 	ps->a.size = 0;
 	ps->b.size = 0;
-	if (!ps->a.node->value || !ps->b.node->value)
+	if (!ps->a.node || !ps->b.node)
 		return (FALSE);
 	while (idx < n)
 	{
-		if (!to_int(argv[idx + 1], &value))
+		if (!to_int(argv[idx + start], &value))
 			return (FALSE);
-		if (has_dup(ps->a.node->value, idx, value))
+		if (has_dup(ps->a.node, idx, value))
 			return (FALSE);
 		ps->a.node[idx].value = value;
 		idx++;

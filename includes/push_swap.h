@@ -95,7 +95,7 @@ void	sort_simple(t_ps *ps);
 int		is_number(char *s);
 int		over_limit(long result, int sign);
 int		to_int(char *s, int *out);
-int		has_dup(int *arr, int n, int value);
+int		has_dup(t_rnode *node, int n, int value);
 int		parse_args(int argc, char **argv, t_ps *ps, size_t start);
 
 #endif
