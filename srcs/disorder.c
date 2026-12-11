@@ -6,7 +6,7 @@
 /*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:20:54 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/11 21:03:22 by makimov          ###   ########.fr       */
+/*   Updated: 2026/12/11 21:28:37 by makimov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,9 @@ long	disorder(t_stack *num)
 	while (i < num->size)
 	{
 		j = i + 1;
-		while (num.node[j].value)
+		while (num->node[j].value)
 		{
-			if (num.node[i].value > num.node[j].value)
+			if (num->node[i].value > num->node[j].value)
 				miss++;
 			j++;
 		}
