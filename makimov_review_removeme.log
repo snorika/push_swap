@@ -1,0 +1,10 @@
+DO NOT PROTECT PROJECT WHILE THIS FILE EXISTS!
+
+- "parse args" method should not accept any other strings except "--bench" one.
+- "parse_flags" method calls itself again, i did't get the idea of it, so commented.
+- main.c: start index is hardcoded as 1 in parse_args call; parse_flags is never called, so its return value (arg index) is unused and --bench is ignored.
+- main.c: "//sort_simple(&ps);" commented-out code left in, remove before defense.
+- main.c: blank line with trailing whitespace after "t_ps ps;" (norminette will fail).
+- parse_flags.c: "// i didn't get it - why?" comment left in, remove before defense.
+- bench.c, error.c, op_exec.c, sort_adaptive.c, sort_small.c, stack.c, stack_utils.c: contain only the 42 header, no code yet.
+- 42 headers in all changed files now say "By: makimov" instead of "snorika" - restore the original author if snorika wrote them.
