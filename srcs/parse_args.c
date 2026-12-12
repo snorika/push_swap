@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:20 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/07 23:14:28 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/12 16:46:28 by makimov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,7 @@ int	parse_args(int argc, char **argv, t_ps *ps, size_t start)
 		return (FALSE);
 	while (idx < n)
 	{
-		if (!to_int(argv[idx + 1], &value))
+		if (!to_int(argv[idx + start], &value))
 			return (FALSE);
 		if (has_dup(ps->a.val, idx, value))
 			return (FALSE);
