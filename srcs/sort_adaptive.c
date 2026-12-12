@@ -15,8 +15,9 @@
 void	sort_adaptive(t_ps *ps)
 {
 	long	disorder_value;
-	disorder_value = disorder(&ps->a);
 
+	disorder_value = disorder(&ps->a);
+	ps->disorder_permyriad = disorder_value;
 	if (disorder_value < (long)(0.2 * 10000))
 		sort_simple(ps);
 	else if (disorder_value < (long)(0.5 * 10000))

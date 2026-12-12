@@ -24,6 +24,11 @@ int	main(int argc, char **argv)
 	if (argc < 2)
 		return (EXIT_OK);
 	start_idx = parse_flags(argc, argv, &ps);
+	if (!start_idx)
+	{
+		write(2, "Error\n", 6);
+		return (EXIT_ERR);
+	}
 	if (!parse_args(argc, argv, &ps, start_idx))
 	{
 		free(ps.a.val);
@@ -31,8 +36,7 @@ int	main(int argc, char **argv)
 		write(2, "Error\n", 6);
 		return (EXIT_ERR);
 	}
-	//sort_simple(&ps);
-	sort_complex(&ps);
+	sort_adaptive(&ps);
 	free(ps.a.val);
 	free(ps.b.val);
 	return (EXIT_OK);

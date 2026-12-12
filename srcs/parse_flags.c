@@ -20,9 +20,12 @@ int	parse_flags(int argc, char **argv, t_ps *ps)
 	while ((int)idx < argc && argv[idx][0] == '-' && argv[idx][1] == '-')
 	{
 		if (ft_strncmp(argv[idx], "--bench", 8) == 0)
-			ps->bench += 1;
+			ps->bench = 1;
+		else
+			return (0);
 		idx++;
 	}
-	//parse_args(argc, argv, ps, idx);  // i didn't get it - why?
+	if ((int)idx == argc)
+		return (0);
 	return (idx);
 }

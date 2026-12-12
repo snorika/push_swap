@@ -23,6 +23,7 @@ SRCS		=	main.c \
 				sort_small.c \
 				sort_simple.c \
 				sort_complex.c \
+				sort_adaptive.c \
 				index.c \
 				bench.c
 
@@ -45,8 +46,6 @@ $(SRCS_DIR)/%.o: $(SRCS_DIR)/%.c includes/push_swap.h
 clean:
 	rm -f $(OBJS)
 	$(MAKE) -C $(LIBFT_DIR) clean
-	rm push_swap
-	rm libft/libft.a
 
 fclean: clean
 	rm -f $(NAME)
