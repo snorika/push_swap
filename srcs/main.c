@@ -6,7 +6,7 @@
 /*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:05 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/12 23:08:22 by makimov          ###   ########.fr       */
+/*   Updated: 2026/12/13 08:21:30 by makimov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	main(int argc, char **argv)
 {
 	t_ps	ps;
-	
+	int		start_idx;
 
 	ps.bench = 0;
 	ft_bzero(ps.count, sizeof(ps.count));
@@ -23,7 +23,8 @@ int	main(int argc, char **argv)
 	ps.strategy = 0;
 	if (argc < 2)
 		return (EXIT_OK);
-	if (!parse_args(argc, argv, &ps, 1))
+	start_idx = parse_flags(argc, argv, &ps);
+	if (!parse_args(argc, argv, &ps, start_idx))
 	{
 		free(ps.a.val);
 		free(ps.b.val);

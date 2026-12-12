@@ -45,6 +45,8 @@ $(SRCS_DIR)/%.o: $(SRCS_DIR)/%.c includes/push_swap.h
 clean:
 	rm -f $(OBJS)
 	$(MAKE) -C $(LIBFT_DIR) clean
+	rm push_swap
+	rm libft/libft.a
 
 fclean: clean
 	rm -f $(NAME)
