@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:17:04 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/07 23:09:33 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/13 08:21:26 by makimov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,11 +71,13 @@ int		find_min_index(t_stack *s);
 void	rotate_to_top(t_ps *ps, int idx);
 void	sort_simple(t_ps *ps);
 void	sort_complex(t_ps *ps);
+void	sort_adaptive(t_ps *ps);
 int		normalize_ranks(t_stack *a);
 int		is_number(char *s);
 int		over_limit(long result, int sign);
 int		to_int(char *s, int *out);
 int		has_dup(int *arr, int n, int value);
 int		parse_args(int argc, char **argv, t_ps *ps, size_t start);
+int		parse_flags(int argc, char **argv, t_ps *ps);
 
 #endif

@@ -23,6 +23,7 @@ SRCS		=	main.c \
 				sort_small.c \
 				sort_simple.c \
 				sort_complex.c \
+				sort_adaptive.c \
 				index.c \
 				bench.c
 
