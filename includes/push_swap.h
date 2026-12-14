@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:17:04 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/11 21:03:09 by makimov          ###   ########.fr       */
+/*   Updated: 2026/12/14 21:11:50 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ typedef struct s_ranked_node
 typedef struct s_stack
 {
 	t_rnode	*node;
-	int	size;
+	int		size;
 
 }	t_stack;
 
@@ -98,5 +98,9 @@ int		to_int(char *s, int *out);
 int		has_dup(t_rnode *node, int n, int value);
 int		parse_args(int argc, char **argv, t_ps *ps, size_t start);
 int		parse_flags(int argc, char **argv, t_ps *ps);
+void	print_stack(t_stack stack, int ranks);
+void	assign_ranks(t_rnode *a);
+int		get_max_bits(int size);
+void	radix_sort(t_ps *rps_obj, int size);
 
 #endif

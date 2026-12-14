@@ -3,13 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   sort_complex.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2026/12/11 21:09:20 by makimov          ###   ########.fr       */
+/*   Created: 2026/12/14 21:11:08 by snorika           #+#    #+#             */
+/*   Updated: 2026/12/14 21:11:09 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "push_swap.h"
 
@@ -32,8 +31,8 @@ void	print_stack(t_stack stack, int ranks)
 
 void	assign_ranks(t_rnode *a)
 {
-	t_rnode *current;
-	t_rnode *other;
+	t_rnode	*current;
+	t_rnode	*other;
 
 	current = a;
 	while (current)
@@ -50,7 +49,7 @@ void	assign_ranks(t_rnode *a)
 	}
 }
 
-int get_max_bits(int size)
+int	get_max_bits(int size)
 {
 	int	max_bits;
 	int	comparable_token;
@@ -62,17 +61,14 @@ int get_max_bits(int size)
 		max_bits++;
 		comparable_token *= 2;
 	}
-
 	return (max_bits);
 }
 
-#include <stdio.h>
-
 void	radix_sort(t_ps *rps_obj, int size)
 {
-	int i;
-	int bit_cmp_ix;
-	int max_bits;
+	int	i;
+	int	bit_cmp_ix;
+	int	max_bits;
 
 	max_bits = get_max_bits(size);
 	bit_cmp_ix = 0;
@@ -148,7 +144,6 @@ void	radix_sort(t_ps *rps_obj, int size)
 // 	print_stack(ps_obj.b, 0);
 // 	return (0);
 // }
-
 
 // int  i, bit;
 // int  size = stack_size(a);
