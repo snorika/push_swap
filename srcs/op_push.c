@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   op_push.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:11 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/07 23:06:03 by makimov          ###   ########.fr       */
+/*   Updated: 2026/12/14 21:52:22 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	st_push(t_stack *from, t_stack *to)
 {
 	t_rnode	tmp;
-	int	i;
+	int		i;
 
 	if (from->size == 0)
 		return (OP_SKIP);
