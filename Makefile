@@ -17,7 +17,6 @@ SRCS		=	main.c \
 				op_push.c \
 				op_rotate.c \
 				op_rev_rotate.c \
-				op_exec.c \
 				stack_utils.c \
 				disorder.c \
 				sort_small.c \

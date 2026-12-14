@@ -6,7 +6,7 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:17:04 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/14 21:11:50 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/14 21:24:20 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,11 @@
 # define FALSE 0
 # define EXIT_OK 0
 # define EXIT_ERR 1
+# define MODE_ADAPTIVE 0
+# define MODE_SIMPLE 1
+# define MODE_MEDIUM 2
+# define MODE_COMPLEX 3
+# define MODE_NONE -1
 
 typedef struct s_ranked_node
 {
@@ -56,6 +61,7 @@ typedef struct s_ps
 	int		count[OP_COUNT];
 	int		bench;
 	long	disorder_permyriad;
+	int		mode;
 	char	*strategy;
 }	t_ps;
 
