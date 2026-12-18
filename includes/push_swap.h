@@ -6,7 +6,7 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:17:04 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/19 01:48:12 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/19 02:00:40 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,5 +112,6 @@ void	put_pct(long value);
 void	put_op(char *name, int count);
 int		total_ops(t_ps *ps);
 void	put_ops(t_ps *ps);
+void	print_bench(t_ps *ps);
 
 #endif
