@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   bench.c                                           :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/29 08:20:51 by username         #+#    #+#              */
-/*   Updated: 2026/12/18 00:38:41 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   bench.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/29 08:20:51 by snorika           #+#    #+#             */
+/*   Updated: 2026/12/19 01:47:11 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	total_ops(t_ps *ps)
 
 	idx = 0;
 	sum = 0;
-	while (idx < ps->count)
+	while (idx < OP_COUNT)
 	{
 		sum += ps->count[idx];
 		idx++;
@@ -45,6 +45,21 @@ int	total_ops(t_ps *ps)
 	return (sum);
 }
 
-int	put_ops(void)
+void	put_ops(t_ps *ps)
 {
+	ft_putstr_fd("[bench] ", 2);
+	put_op("sa", ps->count[SA]);
+	put_op("sb", ps->count[SB]);
+	put_op("ss", ps->count[SS]);
+	put_op("pa", ps->count[PA]);
+	put_op("pb", ps->count[PB]);
+	ft_putstr_fd("\n", 2);
+	ft_putstr_fd("[bench] ", 2);
+	put_op("ra", ps->count[RA]);
+	put_op("rb", ps->count[RB]);
+	put_op("rr", ps->count[RR]);
+	put_op("rra", ps->count[RRA]);
+	put_op("rrb", ps->count[RRB]);
+	put_op("rrr", ps->count[RRR]);
+	ft_putstr_fd("\n", 2);
 }

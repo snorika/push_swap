@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:05 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/11 21:10:15 by makimov          ###   ########.fr       */
+/*   Updated: 2026/12/19 01:48:58 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,8 @@ int	main(int argc, char **argv)
 		return (EXIT_ERR);
 	}
 	sort_simple(&ps);
+	if (ps.bench)
+		put_ops(&ps);
 	free(ps.a.node);
 	free(ps.b.node);
 	return (EXIT_OK);

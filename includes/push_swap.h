@@ -6,7 +6,7 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:17:04 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/14 21:24:20 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/19 01:48:12 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,5 +108,9 @@ void	print_stack(t_stack stack, int ranks);
 void	assign_ranks(t_rnode *a);
 int		get_max_bits(int size);
 void	radix_sort(t_ps *rps_obj, int size);
+void	put_pct(long value);
+void	put_op(char *name, int count);
+int		total_ops(t_ps *ps);
+void	put_ops(t_ps *ps);
 
 #endif
