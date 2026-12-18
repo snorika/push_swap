@@ -6,7 +6,7 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:05 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/19 02:21:23 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/19 02:50:52 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,8 @@ int	main(int argc, char **argv)
 	}
 	ps.disorder_permyriad = disorder(&ps.a);
 	ps.strategy = "Simple / O(n²)";
-	sort_simple(&ps);
+	if (!is_sorted(&ps.a))
+		sort_simple(&ps);
 	if (ps.bench)
 		print_bench(&ps);
 	free(ps.a.node);

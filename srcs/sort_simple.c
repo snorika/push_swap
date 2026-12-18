@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_simple.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:36 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/11 21:29:16 by makimov          ###   ########.fr       */
+/*   Updated: 2026/12/19 02:55:41 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,12 +57,16 @@ void	sort_simple(t_ps *ps)
 {
 	int	idx;
 
-	while (ps->a.size > 0)
+	while (ps->a.size > 3)
 	{
 		idx = find_min_index(&ps->a);
 		rotate_to_top(ps, idx);
 		op_pb(ps);
 	}
+	if (ps->a.size == 3)
+		sort_three(ps);
+	else
+		op_sa(ps);
 	while (ps->b.size > 0)
 	{
 		op_pa(ps);
