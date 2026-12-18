@@ -6,7 +6,7 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:20:51 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/19 02:01:16 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/19 02:31:51 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,12 @@ void	put_ops(t_ps *ps)
 
 void	print_bench(t_ps *ps)
 {
+	ft_putstr_fd("[bench] disorder: ", 2);
+	put_pct(ps->disorder_permyriad);
+	ft_putstr_fd("\n", 2);
+	ft_putstr_fd("[bench] strategy: ", 2);
+	ft_putstr_fd(ps->strategy, 2);
+	ft_putstr_fd("\n", 2);
 	ft_putstr_fd("[bench] total_ops: ", 2);
 	ft_putnbr_fd(total_ops(ps), 2);
 	ft_putstr_fd("\n", 2);
