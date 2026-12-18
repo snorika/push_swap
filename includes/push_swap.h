@@ -6,7 +6,7 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:17:04 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/19 02:58:52 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/19 03:06:28 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,5 +115,6 @@ void	put_ops(t_ps *ps);
 void	print_bench(t_ps *ps);
 int		is_sorted(t_stack *s);
 void	sort_three(t_ps *ps);
+int		choose_mode(long disorder);
 
 #endif
