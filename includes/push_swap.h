@@ -105,8 +105,6 @@ int		to_int(char *s, int *out);
 int		has_dup(t_rnode *node, int n, int value);
 int		parse_args(int argc, char **argv, t_ps *ps, size_t start);
 int		parse_flags(int argc, char **argv, t_ps *ps);
-void	print_stack(t_stack stack, int ranks);
-void	assign_ranks(t_rnode *a);
 int		get_max_bits(int size);
 void	radix_sort(t_ps *rps_obj, int size);
 void	put_pct(long value);
@@ -117,5 +115,8 @@ void	print_bench(t_ps *ps);
 int		is_sorted(t_stack *s);
 void	sort_three(t_ps *ps);
 int		choose_mode(long disorder);
+void	set_ranks(t_stack *a);
+void	sort_medium(t_ps *ps);
+void	sort_adaptive(t_ps *ps);
 
 #endif
