@@ -24,7 +24,7 @@ int	main(int argc, char **argv)
 	{
 		free(ps.a.node);
 		free(ps.b.node);
-		write(2, "Error\n", 6);
+		ft_putstr_fd("Error\n", 2);
 		return (EXIT_ERR);
 	}
 	ps.disorder_permyriad = disorder(&ps.a);

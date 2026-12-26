@@ -15,17 +15,11 @@
 int	st_rrotate(t_stack *s)
 {
 	t_rnode	tmp;
-	int		idx;
 
 	if (s->size < 2)
 		return (OP_SKIP);
-	idx = s->size - 1;
-	tmp = s->node[idx];
-	while (idx > 0)
-	{
-		s->node[idx] = s->node[idx - 1];
-		idx--;
-	}
+	tmp = s->node[s->size - 1];
+	ft_memmove(&s->node[1], &s->node[0], sizeof(t_rnode) * (s->size - 1));
 	s->node[0] = tmp;
 	return (OP_DONE);
 }

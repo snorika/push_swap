@@ -32,7 +32,7 @@ int	parse_flags(int argc, char **argv, t_ps *ps)
 	int	idx;
 
 	idx = 1;
-	while (idx < argc && argv[idx][0] == '-' && argv[idx][1] == '-')
+	while (idx < argc && ft_strncmp(argv[idx], "--", 2) == 0)
 	{
 		if (ft_strncmp(argv[idx], "--bench", 8) == 0)
 			ps->bench += 1;

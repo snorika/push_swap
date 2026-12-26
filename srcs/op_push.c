@@ -15,24 +15,14 @@
 int	st_push(t_stack *from, t_stack *to)
 {
 	t_rnode	tmp;
-	int		i;
 
 	if (from->size == 0)
 		return (OP_SKIP);
 	tmp = from->node[0];
-	i = 0;
-	while (i < from->size - 1)
-	{
-		from->node[i] = from->node[i + 1];
-		i++;
-	}
+	ft_memmove(&from->node[0], &from->node[1],
+		sizeof(t_rnode) * (from->size - 1));
 	from->size--;
-	i = to->size;
-	while (i > 0)
-	{
-		to->node[i] = to->node[i - 1];
-		i--;
-	}
+	ft_memmove(&to->node[1], &to->node[0], sizeof(t_rnode) * to->size);
 	to->node[0] = tmp;
 	to->size++;
 	return (OP_DONE);
