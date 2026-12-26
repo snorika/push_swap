@@ -82,6 +82,7 @@ typedef struct s_ps
 // }	t_rps;
 
 long	disorder(t_stack *num);
+void	print_op(t_ps *ps, int op);
 void	op_pa(t_ps *ps);
 void	op_pb(t_ps *ps);
 int		st_rrotate(t_stack *s);

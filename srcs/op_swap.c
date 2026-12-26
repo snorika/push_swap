@@ -27,19 +27,13 @@ int	st_swap(t_stack *s)
 void	op_sa(t_ps *ps)
 {
 	if (st_swap(&ps->a))
-	{
-		ft_putstr_fd("sa\n", 1);
-		ps->count[SA]++;
-	}
+		print_op(ps, SA);
 }
 
 void	op_sb(t_ps *ps)
 {
 	if (st_swap(&ps->b))
-	{
-		ft_putstr_fd("sb\n", 1);
-		ps->count[SB]++;
-	}
+		print_op(ps, SB);
 }
 
 void	op_ss(t_ps *ps)
@@ -50,8 +44,5 @@ void	op_ss(t_ps *ps)
 	moved_a = st_swap(&ps->a);
 	moved_b = st_swap(&ps->b);
 	if (moved_a || moved_b)
-	{
-		ft_putstr_fd("ss\n", 1);
-		ps->count[SS]++;
-	}
+		print_op(ps, SS);
 }

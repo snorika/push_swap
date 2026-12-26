@@ -33,19 +33,13 @@ int	st_rrotate(t_stack *s)
 void	op_rra(t_ps *ps)
 {
 	if (st_rrotate(&ps->a))
-	{
-		ft_putstr_fd("rra\n", 1);
-		ps->count[RRA]++;
-	}
+		print_op(ps, RRA);
 }
 
 void	op_rrb(t_ps *ps)
 {
 	if (st_rrotate(&ps->b))
-	{
-		ft_putstr_fd("rrb\n", 1);
-		ps->count[RRB]++;
-	}
+		print_op(ps, RRB);
 }
 
 void	op_rrr(t_ps *ps)
@@ -56,8 +50,5 @@ void	op_rrr(t_ps *ps)
 	moved_a = st_rrotate(&ps->a);
 	moved_b = st_rrotate(&ps->b);
 	if (moved_a || moved_b)
-	{
-		ft_putstr_fd("rrr\n", 1);
-		ps->count[RRR]++;
-	}
+		print_op(ps, RRR);
 }

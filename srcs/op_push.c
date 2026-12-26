@@ -41,17 +41,11 @@ int	st_push(t_stack *from, t_stack *to)
 void	op_pa(t_ps *ps)
 {
 	if (st_push(&ps->b, &ps->a))
-	{
-		ft_putstr_fd("pa\n", 1);
-		ps->count[PA]++;
-	}
+		print_op(ps, PA);
 }
 
 void	op_pb(t_ps *ps)
 {
 	if (st_push(&ps->a, &ps->b))
-	{
-		ft_putstr_fd("pb\n", 1);
-		ps->count[PB]++;
-	}
+		print_op(ps, PB);
 }
