@@ -144,10 +144,9 @@ Both stacks are arrays allocated once, with room for `n` elements each. No strat
 - [Radix sort](https://en.wikipedia.org/wiki/Radix_sort)
 - [Inversion (discrete mathematics)](https://en.wikipedia.org/wiki/Inversion_(discrete_mathematics)), the idea behind the disorder metric
 
-### Use of AI
+## How I Used AI
 
-- **README:** Claude Code drafted this file from the source code and measured the operation counts of the Simple strategy.
-- **Code:** TODO: describe which tasks and which parts of the project AI was used for.
+Instead of asking AI directly for answers, I proposed my own design and asked it to review it and give feedback. When I had trouble picturing how sorting worked, I asked it to build a web app so I could try sorting and visualize the algorithm.
 
 ## Contributions
 
