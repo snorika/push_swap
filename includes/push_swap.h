@@ -6,7 +6,7 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:17:04 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/26 13:40:52 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/26 13:43:56 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,7 @@ void	op_rrr(t_ps *ps);
 int		st_rotate(t_stack *s);
 void	op_ra(t_ps *ps);
 void	op_rb(t_ps *ps);
-void	op_rrr(t_ps *ps);
+void	op_rr(t_ps *ps);
 int		st_swap(t_stack *s);
 void	op_sa(t_ps *ps);
 void	op_sb(t_ps *ps);
