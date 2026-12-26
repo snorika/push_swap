@@ -27,7 +27,7 @@ int	get_max_bits(int size)
 	return (max_bits);
 }
 
-void	do_radix_sort(t_ps *rps_obj, int size)
+static void	do_radix_sort(t_ps *rps_obj, int size)
 {
 	int	i;
 	int	bit_cmp_ix;
@@ -52,7 +52,7 @@ void	do_radix_sort(t_ps *rps_obj, int size)
 	}
 }
 
-void	do_radix_sort(t_ps *ps, int size)
+void	radix_sort(t_ps *ps, int size)
 {
 	set_ranks(&ps->a);
 	do_radix_sort(ps, size);
