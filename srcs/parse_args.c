@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: makimov <makimov@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:20 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/11 21:43:11 by makimov          ###   ########.fr       */
+/*   Updated: 2026/12/26 13:40:22 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,20 +80,6 @@ int	has_dup(t_rnode *node, int n, int value)
 	}
 	return (FALSE);
 }
-
-// int	has_dup(int *arr, int n, int value)
-// {
-// 	int	idx;
-
-// 	idx = 0;
-// 	while (idx < n)
-// 	{
-// 		if (arr[idx] == value)
-// 			return (TRUE);
-// 		idx++;
-// 	}
-// 	return (FALSE);
-// }
 
 int	parse_args(int argc, char **argv, t_ps *ps, size_t start)
 {

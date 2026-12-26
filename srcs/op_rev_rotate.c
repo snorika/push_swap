@@ -6,7 +6,7 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:13 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/14 21:52:53 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/26 13:28:15 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,4 +60,10 @@ void	op_rrr(t_ps *ps)
 		ft_putstr_fd("rrr\n", 1);
 		ps->count[RRR]++;
 	}
+}
+
+void	op_rrr(t_ps *ps)
+{
+	op_rra(ps);
+	op_rrb(ps);
 }
