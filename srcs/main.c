@@ -28,7 +28,6 @@ int	main(int argc, char **argv)
 		return (EXIT_ERR);
 	}
 	ps.disorder_permyriad = disorder(&ps.a);
-	set_ranks(&ps.a);
 	sort_adaptive(&ps);
 	if (ps.bench)
 		print_bench(&ps);
