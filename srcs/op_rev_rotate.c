@@ -6,7 +6,7 @@
 /*   By: snorika <snorika@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:21:13 by snorika           #+#    #+#             */
-/*   Updated: 2026/12/26 13:43:51 by snorika          ###   ########.fr       */
+/*   Updated: 2026/12/26 14:03:26 by snorika          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,9 @@ void	op_rrr(t_ps *ps)
 
 void	op_rr(t_ps *ps)
 {
-	op_rra(ps);
-	op_rrb(ps);
+	if (st_rrotate(&ps->a))
+		ft_putstr_fd("rra\n", 1);
+	if (st_rrotate(&ps->b))
+		ft_putstr_fd("rrb\n", 1);
+	ps->count[RR]++;
 }
