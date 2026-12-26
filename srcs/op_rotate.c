@@ -47,3 +47,17 @@ void	op_rb(t_ps *ps)
 		ps->count[RB]++;
 	}
 }
+
+void	op_rr(t_ps *ps)
+{
+	int	moved_a;
+	int	moved_b;
+
+	moved_a = st_rotate(&ps->a);
+	moved_b = st_rotate(&ps->b);
+	if (moved_a || moved_b)
+	{
+		ft_putstr_fd("rr\n", 1);
+		ps->count[RR]++;
+	}
+}
