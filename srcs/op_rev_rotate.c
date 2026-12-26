@@ -61,12 +61,3 @@ void	op_rrr(t_ps *ps)
 		ps->count[RRR]++;
 	}
 }
-
-void	op_rr(t_ps *ps)
-{
-	if (st_rrotate(&ps->a))
-		ft_putstr_fd("rra\n", 1);
-	if (st_rrotate(&ps->b))
-		ft_putstr_fd("rrb\n", 1);
-	ps->count[RR]++;
-}

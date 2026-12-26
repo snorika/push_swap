@@ -20,6 +20,9 @@ SRCS		=	main.c \
 				sort_small.c \
 				sort_simple.c \
 				sort_complex.c \
+				sort_medium.c \
+				sort_adaptive.c \
+				index.c \
 				bench.c
 
 SRCS_FULL	=	$(addprefix $(SRCS_DIR)/, $(SRCS))

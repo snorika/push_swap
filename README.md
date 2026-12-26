@@ -100,7 +100,19 @@ It is 0 for a sorted list and 1 for a reversed one. It is stored as an integer f
 | 100 | 100 | 1455 | 1649 |
 | 500 | 20 | 32442 | 34025 |
 
-### Medium: 
+### Medium: chunk sort, O(n√n)
+
+Think of sorting a deck of cards into buckets: first you collect the small cards, then the next group, and so on. Stack `b` is the pile where the buckets land.
+
+1. Replace each number by its rank, so the windows can count positions 0, 1, 2… instead of raw values, which may be negative or far apart.
+2. Look at the top of `a`. If its rank belongs to the current bucket (the window), `pb` it, and the window moves forward by one. If not, `ra` to skip it for now. Small numbers go to the bottom of `b` with `rb`, so big ones stay near the top.
+3. When `a` is empty, `b` holds the buckets roughly in order. Bring the biggest number of `b` to the top with `rb` or `rrb`, whichever is shorter, and `pa` it. Like stacking plates from largest to smallest, each new number lands on a bigger one, so `a` ends up sorted.
+
+**Window size:** `r ≈ 1.5·√n` (15 for 100 numbers, 34 for 500). A wider window means fewer passes over a but more rotations in b. Around √n the two costs are equal, which fits O(n√n).
+
+**Why this choice:** It can take advantage of order already present in the input, fits O(n√n).
+
+**Time:** Both pushing and pulling back cost about n√n operations. Random inputs take about 574 operations for 100 numbers and 5070 for 500.
 
 ### Complex: binary LSD radix sort, O(n log n)
 
@@ -121,6 +133,8 @@ Each pass keeps the order established by the previous bits, so `a` is sorted aft
 | below 0.2 | Simple | O(n²) |
 | 0.2 to below 0.5 | Medium | O(n√n) |
 | 0.5 and above | Complex | O(n log n) |
+
+With 5 numbers or fewer, Simple is always used, whatever the disorder.
 
 **Why these thresholds:** they are the boundaries set by the subject.
 
@@ -152,5 +166,5 @@ Instead of asking AI directly for answers, I proposed my own design and asked it
 
 | Login | Work |
 |---|---|
-| makimov | Complex strategy, error handling, `--bench` output |
+| makimov | Complex and Medium strategies, error handling, `--bench` output |
 | snorika | Stack operations, disorder, argument parsing, Simple strategy |
