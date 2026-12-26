@@ -11,8 +11,6 @@ SRCS_DIR	=	srcs
 SRCS		=	main.c \
 				parse_args.c \
 				parse_flags.c \
-				stack.c \
-				error.c \
 				op_swap.c \
 				op_push.c \
 				op_rotate.c \
